@@ -32,6 +32,9 @@ export default function LandingPage() {
     return () => clearInterval(timer);
   }, []);
 
+  const [showContact, setShowContact] = useState(false);
+
+
   return (
     <main
       className="relative h-screen text-white bg-cover bg-center"
@@ -45,7 +48,7 @@ export default function LandingPage() {
 
         {/* FLOATING WHATSAPP */}
         <a
-          href="https://wa.me/919167965601"
+           href="https://wa.me/919167965601?text=Hi%20Saif,%20came%20across%20your%20work%20and%20would%20love%20to%20connect%20regarding%20a%20potential%20opportunity."
           target="_blank"
           rel="noopener noreferrer"
           className="fixed z-50 bottom-8 right-6 group w-14 h-14 flex items-center justify-center rounded-full bg-white border border-green-500 shadow-[0_8px_30px_rgba(34,197,94,0.35)] transition hover:scale-110 hover:bg-green-500"
@@ -61,7 +64,7 @@ export default function LandingPage() {
 
           <div className="flex items-center gap-5">
   <a
-    href="https://www.instagram.com/saif__y07/"
+    href="https://www.instagram.com/saif___y07/"
     target="_blank"
     rel="noopener noreferrer"
   >
@@ -72,7 +75,7 @@ export default function LandingPage() {
     <TbPhoneCall className="text-xl hover:text-white transition cursor-pointer" />
   </a>
 
-  <a href="https://wa.me/919167965601" target="_blank" rel="noopener noreferrer">
+  <a  href="https://wa.me/919167965601?text=Hi%20Saif,%20came%20across%20your%20work%20and%20would%20love%20to%20connect%20regarding%20a%20potential%20opportunity." target="_blank" rel="noopener noreferrer">
     <TbBrandWhatsapp className="text-xl hover:text-white transition cursor-pointer" />
   </a>
 
@@ -84,20 +87,20 @@ export default function LandingPage() {
         </header>
 
         {/* HERO */}
-        <section className="text-center px-6 py-24">
+        <section className="text-center px-6 py-10 md:py-24">
           <h1 className="text-[4vw] leading-none font-light tracking-widest drop-shadow-[0_0_25px_rgba(255,255,255,0.15)]">
             Line Producer / UPM / Production Controller
           </h1>
 
           <div className="mt-12 flex flex-wrap justify-center gap-6 text-xs uppercase tracking-widest text-white/80">
-            <span>Freelance · Advertising & Films</span>
+            <span className="flex items-center">Freelance · Advertising & Films</span>
 
             <span className="flex items-center gap-1.5">
               <IoLocationSharp className="text-sm opacity-80" />
               Mumbai, India
             </span>
 
-            <a href="mailto:nagorisaif1907@gmail.com" className="flex items-center gap-1 underline hover:opacity-80">
+            {/* <a href="mailto:nagorisaif1907@gmail.com" className="flex items-center gap-1 underline hover:opacity-80">
               <AiTwotoneMail />
               Email Me
             </a>
@@ -105,28 +108,143 @@ export default function LandingPage() {
             <a href="tel:+919167965601" className="flex items-center gap-2">
               <PiPhoneCallFill />
               +91-9167965601
-            </a>
+            </a> */}
+            <button
+  onClick={() => setShowContact(true)}
+  className="px-6 py-2 border border-white/60 rounded-full text-xs uppercase tracking-widest hover:bg-white hover:text-black transition"
+>
+  Hire Me
+</button>
+
+
           </div>
 
           {/* COUNTER */}
-          <div className="max-w-4xl mx-auto text-center mt-20">
-            <h2 className="text-[7vw] md:text-[4vw] font-light tracking-widest">
-              {count}+
-            </h2>
+         <div className="relative max-w-4xl mx-auto text-center mt-14 md:mt-20 ">
+  
+  {/* background glow */}
+  <div className="absolute inset-0 -z-10 flex justify-center">
+    <div className="w-[70%] h-full bg-gradient-to-b from-white/10 via-white/5 to-transparent blur-3xl" />
+  </div>
 
-            <p className="mt-6 text-sm uppercase tracking-widest opacity-80">
-              Advertisements Delivered
-            </p>
+  <h2 className="text-[7vw] md:text-[4vw] font-light tracking-widest">
+    {count}+
+  </h2>
 
-            <p className="mt-2 max-w-2xl mx-auto text-sm text-white/80 hidden md:block">
-              Delivered across multiple formats, timelines, and production scales —
-              collaborating with agencies, directors, and brands to ensure smooth execution.
-            </p>
-          </div>
+  <p className="mt-6 text-sm uppercase tracking-widest opacity-80">
+    Advertisements Delivered
+  </p>
+
+  <p className="mt-2 max-w-2xl mx-auto text-sm text-white/80 hidden md:block">
+    Delivered across multiple formats, timelines, and production scales —
+    collaborating with agencies, directors, and brands to ensure smooth execution.
+  </p>
+</div>
+
         </section>
 
         <WorkSection />
       </div>
+      {/* contact */}
+      {showContact && (
+  <div className="fixed inset-0 z-[999] flex items-center justify-center bg-black/70 backdrop-blur-sm">
+    
+    {/* Click outside to close */}
+    <div
+      className="absolute inset-0"
+      onClick={() => setShowContact(false)}
+    />
+
+    {/* Modal */}
+  <div className="relative z-10 w-[92%] max-w-xl rounded-none
+  bg-gradient-to-b from-black/95 via-black/90 to-black/95
+  border border-white/15
+  p-10 md:p-14
+  text-left
+  shadow-[0_40px_120px_rgba(0,0,0,0.9)]">
+
+  {/* Close */}
+  <button
+    onClick={() => setShowContact(false)}
+    className="absolute top-6 right-6 text-white/40 hover:text-white transition text-sm tracking-widest"
+  >
+    X
+  </button>
+
+  {/* Small label */}
+  <p className="text-[11px] uppercase tracking-[0.35em] text-white/50">
+    Contact
+  </p>
+
+  {/* Name */}
+  <p className="mt-4 text-sm uppercase tracking-widest text-white/60">
+    Saif Nagori
+  </p>
+
+  {/* Headline */}
+  <h2 className="mt-3 text-4xl md:text-5xl font-light tracking-widest leading-tight">
+    Let’s Make<br />Something Real
+  </h2>
+
+  {/* Divider */}
+  <div className="mt-8 h-px w-20 bg-white/30" />
+
+  {/* Description */}
+  <p className="mt-8 text-sm md:text-base text-white/70 max-w-md leading-relaxed">
+    Line Producer / UPM / Production Controller — working with agencies,
+    directors, and brands to deliver smooth, on-ground execution.
+  </p>
+
+  {/* PRIMARY CTA */}
+  <a
+   href="https://wa.me/919167965601?text=Hi%20Saif,%20came%20across%20your%20work%20and%20would%20love%20to%20connect%20regarding%20a%20potential%20opportunity."
+  target="_blank"
+  rel="noopener noreferrer"
+  className="
+    inline-flex items-center gap-3 mt-10 px-8 py-3
+    rounded-full
+    bg-[#25D366]
+    text-black
+    text-sm uppercase tracking-widest
+    shadow-[0_10px_30px_rgba(37,211,102,0.45)]
+    transition-all duration-300
+    hover:scale-[1.03]
+    hover:shadow-[0_15px_45px_rgba(37,211,102,0.65)]
+  "
+>
+  <IoLogoWhatsapp className="text-2xl" />
+  WhatsApp Me
+</a>
+
+
+  {/* Email (secondary but visible) */}
+  <a
+    href="mailto:nagorisaif1907@gmail.com"
+    className="mt-6 block text-sm text-white/70 hover:text-white transition"
+  >
+    nagorisaif1907@gmail.com
+  </a>
+
+  {/* Phone */}
+  <a
+    href="tel:+919167965601"
+    className="mt-2 block text-sm text-white/60 hover:text-white transition"
+  >
+    +91 91679 65601
+  </a>
+
+  {/* Footer note */}
+  <p className="mt-12 text-[11px] uppercase tracking-widest text-white/40">
+    Mumbai · Available for pan-India shoots
+  </p>
+</div>
+
+
+
+  </div>
+)}
+
+
     </main>
   );
 }
@@ -181,7 +299,7 @@ function WorkSection() {
   { id: 40, videoId: "DQWYI69kYx6", youtubeLink: "https://www.instagram.com/reel/DQWYI69kYx6/?igsh=Z2VxZHg5YXBlYWYz", role: "Line Producer", productionHouse: "Irasva Fine Jewellery" },
 
   // ================= PRODUCTION MANAGER =================
-  { id: 41, videoId: "tjo0BVbDs70", youtubeLink: "https://youtu.be/tjo0BVbDs70?feature=shared", role: "Production Manager", productionHouse: "Unknown" },
+  { id: 41, videoId: "tjo0BVbDs70", youtubeLink: "https://youtu.be/tjo0BVbDs70?feature=shared", role: "Production Manager", productionHouse: "Shell Advance Engine Oil" },
   { id: 42, videoId: "iqVxepWT4VU", youtubeLink: "https://youtu.be/iqVxepWT4VU?si=Aq6X473UawJcZeFl", role: "Production Manager", productionHouse: "Infinix Mobile" },
   { id: 43, videoId: "wxsnx0Kjh7w", youtubeLink: "https://youtu.be/wxsnx0Kjh7w?si=rHT1L9uN0omjVUem", role: "Production Manager", productionHouse: "SBI Bank" },
   { id: 44, videoId: "CHADHQsftng", youtubeLink: "https://youtu.be/CHADHQsftng?si=59mL4s_vrcSny9P1", role: "Production Manager", productionHouse: "Mahindra XUV 700" },
@@ -247,7 +365,7 @@ const FILTERS = ["All", "Line Producer", "UPM / Controller", "Production Manager
   return (
     <>
       {/* FILTER */}
-      <section className="px-8 py-10 border-t border-white/15">
+      <section className="px-5 md:px-8 pt-6 pb-8 md:py-10 border-t border-white/15">
         <div className="flex flex-wrap items-center gap-4">
           <span className="text-[11px] uppercase tracking-widest text-white/60">
             Filter by Saif’s role in these advertisements
@@ -335,7 +453,7 @@ const FILTERS = ["All", "Line Producer", "UPM / Controller", "Production Manager
       </section>
 
       {/* MOBILE CARDS */}
-      <section className="px-5 pb-28 block md:hidden">
+      <section className="px-5 pb-20 mt-6 block md:hidden">
         <div className="grid grid-cols-1 gap-6">
           {filteredWork.map((work) => (
             <a
@@ -385,7 +503,7 @@ const FILTERS = ["All", "Line Producer", "UPM / Controller", "Production Manager
     {getVideoIcon(work)}
   </div>
 </div>
-s
+
                 </div>
 
                 {/* Meta */}
@@ -399,7 +517,9 @@ s
                     </p>
                   </div>
                   <span className="text-[11px] uppercase tracking-widest text-white/60 mt-2">
-                    Watch on YouTube →
+                  {` ${work.youtubeLink.includes("instagram.com") ?
+                    "Watch on Instagram → "
+ :"Watch on YouTube →   "               }`}
                   </span>
                 </div>
               </div>
